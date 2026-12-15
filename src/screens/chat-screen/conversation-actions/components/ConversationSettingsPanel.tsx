@@ -7,6 +7,7 @@ import { Agent, ConversationPriority, Team } from '@/types';
 import AssigneePanel from './AssigneePanel';
 import TeamPanel from './TeamPanel';
 import PriorityPanel from './PriorityPanel';
+import AiModePanel from './AiModePanel';
 import { IOS_DESIGN } from '@/utils';
 import { useIsInDetailPane } from '@/navigation/split/SplitViewContext';
 
@@ -17,6 +18,9 @@ type ConversationSettingsPanelProps = {
   onChangeAssignee: () => void;
   onChangeTeamAssignee: () => void;
   onChangePriority: () => void;
+  showAiMode?: boolean;
+  aiMode?: string;
+  onChangeAiMode: () => void;
 };
 
 export const ConversationSettingsPanel = ({
@@ -26,6 +30,9 @@ export const ConversationSettingsPanel = ({
   onChangeAssignee,
   onChangeTeamAssignee,
   onChangePriority,
+  showAiMode = false,
+  aiMode,
+  onChangeAiMode,
 }: ConversationSettingsPanelProps) => {
   const tailwind = useTailwind();
   const isInPane = useIsInDetailPane() || IOS_DESIGN;
@@ -35,6 +42,7 @@ export const ConversationSettingsPanel = ({
       <AssigneePanel assignee={assignee} onPress={onChangeAssignee} />
       <TeamPanel team={team} onPress={onChangeTeamAssignee} />
       <PriorityPanel priority={priority} onPress={onChangePriority} />
+      {showAiMode ? <AiModePanel mode={aiMode} onPress={onChangeAiMode} /> : null}
     </Animated.View>
   );
 };

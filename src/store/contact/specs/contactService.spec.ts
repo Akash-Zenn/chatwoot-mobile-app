@@ -31,4 +31,19 @@ describe('ContactService', () => {
     expect(apiService.get).toHaveBeenCalledWith('contacts/1/labels');
     expect(result).toEqual(mockContactLabelsResponse.data);
   });
+
+  it('sends only the changed custom attributes and returns the updated contact', async () => {
+    (apiService.put as jest.Mock).mockResolvedValueOnce({
+      data: { payload: { id: 1, custom_attributes: { zenlead_title: 'CEO' } } },
+    });
+
+    const result = await ContactService.updateCustomAttributes({
+      contactId: 1,
+      customAttributes: { zenlead_title: 'CEO' },
+    });
+    expect(apiService.put).toHaveBeenCalledWith('contacts/1', {
+      custom_attributes: { zenlead_title: 'CEO' },
+    });
+    expect(result).toEqual({ id: 1, customAttributes: { zenleadTitle: 'CEO' } });
+  });
 });

@@ -20,6 +20,7 @@ web-build/
 
 # Metro
 .metro-health-check*
+.serena
 
 # debug
 npm-debug.*

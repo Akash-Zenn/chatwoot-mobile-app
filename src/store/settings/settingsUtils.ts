@@ -10,6 +10,16 @@ export const handleApiError = (error: unknown, customErrorMsg?: string) => {
 
 const SCHEME = /^[a-z][a-z0-9+.-]*:\/\//i;
 
+// Hosts that reach a Chatwoot server on the development machine, which has no TLS.
+// 10.0.2.2 is the Android emulator's address for it.
+const LOCAL_HOST = /^(localhost|127\.0\.0\.1|10\.0\.2\.2)(:\d+)?$/i;
+
+const isLocalDevHost = (host: string) => __DEV__ && LOCAL_HOST.test(host);
+
+/** The base URL of an installation: https, except for a local server in development builds. */
+export const buildInstallationUrl = (host: string) =>
+  `${isLocalDevHost(host) ? 'http://' : URL_TYPE}${host}/`;
+
 /**
  * The host of a Chatwoot installation, including a port when one is given.
  *
@@ -43,7 +53,8 @@ export const extractDomain = ({ url }: { url: string }) => {
  * The Action Cable endpoint for a host. Always derived from the extracted host,
  * since a scheme left in the value produces an endpoint that never connects.
  */
-export const buildWebSocketUrl = (host: string) => `wss://${host}/cable`;
+export const buildWebSocketUrl = (host: string) =>
+  `${isLocalDevHost(host) ? 'ws' : 'wss'}://${host}/cable`;
 
 /**
  * Replaces a persisted websocket URL that disagrees with the stored host, which

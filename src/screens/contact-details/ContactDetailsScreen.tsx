@@ -27,7 +27,9 @@ import {
   ContactMetaInformation,
   ContactLabelActions,
   ContactPreviousConversations,
+  ZenLeadProfile,
 } from './components';
+import { hasZenLeadProfile, isZenLeadAttribute } from './utils/zenLead';
 import { AttributeList } from '@/components-next';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { TabBarExcludedScreenParamList } from '@/navigation/tabs/AppTabs';
@@ -165,7 +167,7 @@ const ContactDetailsScreen = (props: ContactDetailsScreenProps) => {
   const contactCustomAttributes = useAppSelector(getContactCustomAttributes);
 
   const usedContactCustomAttributes = processContactAttributes(
-    contactCustomAttributes,
+    contactCustomAttributes.filter(attribute => !isZenLeadAttribute(attribute.attributeKey)),
     contact?.customAttributes || {},
     (key, custom) => key in custom,
   );
@@ -252,6 +254,11 @@ const ContactDetailsScreen = (props: ContactDetailsScreenProps) => {
           conversation={conversation}
           caller={{ name, phone: phoneNumber, avatar: thumbnail }}
         />
+        {contact && hasZenLeadProfile(contact.customAttributes) ? (
+          <Animated.View style={tailwind.style(isInContactPane || IOS_DESIGN ? 'pt-8' : 'pt-10')}>
+            <ZenLeadProfile contactId={contact.id} customAttributes={contact.customAttributes} />
+          </Animated.View>
+        ) : null}
         <Animated.View style={tailwind.style(isInContactPane || IOS_DESIGN ? 'pt-8' : 'pt-10')}>
           <AttributeList list={allDetails as AttributeListType[]} />
         </Animated.View>

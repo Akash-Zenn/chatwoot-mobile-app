@@ -33,6 +33,7 @@ import { selectConversationParticipantsByConversationId } from '@/store/conversa
 import { usePaneRightInset } from '@/navigation/split/usePaneRightInset';
 import { IOS_DESIGN } from '@/utils';
 import { useIsInDetailPane } from '@/navigation/split/SplitViewContext';
+import { useAiMode } from './useAiMode';
 import { useRequiredAttributes } from '@/screens/resolve-attributes/useRequiredAttributes';
 
 export type ConversationActionType = 'mute' | 'status' | 'unmute';
@@ -56,6 +57,8 @@ export const ConversationActions = () => {
   const teams = useAppSelector(selectAllTeams);
 
   const currentTeam = teams.find(t => t.id === team?.id) || null;
+
+  const aiMode = useAiMode(conversation);
 
   const currentLabels = conversation?.labels || [];
 
@@ -121,6 +124,13 @@ export const ConversationActions = () => {
     actionsModalSheetRef.current?.present();
   };
 
+  const onChangeAiMode = () => {
+    if (!conversation) return;
+    dispatch(selectSingleConversation(conversation));
+    dispatch(setActionState('AiMode'));
+    actionsModalSheetRef.current?.present();
+  };
+
   const onAddParticipant = () => {
     if (!conversation) return;
     dispatch(selectSingleConversation(conversation));
@@ -148,6 +158,9 @@ export const ConversationActions = () => {
             onChangeAssignee={onChangeAssignee}
             onChangeTeamAssignee={onChangeTeamAssignee}
             onChangePriority={onChangePriority}
+            showAiMode={aiMode.isAvailable}
+            aiMode={aiMode.currentMode}
+            onChangeAiMode={onChangeAiMode}
           />
         </Animated.View>
         <Animated.View style={tailwind.style(sectionGap)}>

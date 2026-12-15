@@ -5,10 +5,24 @@ import type {
   UpdateContactLabelsPayload,
   ContactConversationAPIResponse,
   ContactConversationPayload,
+  ContactAPIResponse,
+  UpdateContactAttributesPayload,
 } from './contactTypes';
-import { transformConversation } from '@/utils/camelCaseKeys';
+import type { Contact } from '@/types';
+import { transformContact, transformConversation } from '@/utils/camelCaseKeys';
 
 export class ContactService {
+  // The server merges these into the contact's attributes, so only the changed ones are sent.
+  static async updateCustomAttributes({
+    contactId,
+    customAttributes,
+  }: UpdateContactAttributesPayload): Promise<Contact> {
+    const response = await apiService.put<ContactAPIResponse>(`contacts/${contactId}`, {
+      custom_attributes: customAttributes,
+    });
+    return transformContact(response.data.payload);
+  }
+
   static async getContactLabels(payload: ContactLabelsPayload) {
     const { contactId } = payload;
     const response = await apiService.get<ContactLabelsAPIResponse>(`contacts/${contactId}/labels`);

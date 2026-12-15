@@ -3,6 +3,7 @@
 // It also manages the availability status of the contacts
 import { createSlice, createEntityAdapter } from '@reduxjs/toolkit';
 import { Contact } from '@/types/Contact';
+import { contactActions } from './contactActions';
 
 export const contactAdapter = createEntityAdapter<Contact>();
 
@@ -42,6 +43,11 @@ const contactSlice = createSlice({
         }
       });
     },
+  },
+  extraReducers: builder => {
+    builder.addCase(contactActions.updateCustomAttributes.fulfilled, (state, { payload }) => {
+      contactAdapter.upsertOne(state, payload);
+    });
   },
 });
 

@@ -1,9 +1,21 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { ContactService } from './contactService';
 
-import { ContactLabelsPayload } from './contactTypes';
+import type { Contact } from '@/types';
+import { ContactLabelsPayload, UpdateContactAttributesPayload } from './contactTypes';
 
 export const contactActions = {
+  updateCustomAttributes: createAsyncThunk<Contact, UpdateContactAttributesPayload>(
+    'contact/updateCustomAttributes',
+    async (payload, { rejectWithValue }) => {
+      try {
+        return await ContactService.updateCustomAttributes(payload);
+      } catch (error) {
+        const message = error instanceof Error ? error.message : '';
+        return rejectWithValue(message);
+      }
+    },
+  ),
   getContactLabels: createAsyncThunk<
     {
       contactId: number;

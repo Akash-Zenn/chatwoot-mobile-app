@@ -6,6 +6,9 @@ export const inboxAdapter = createEntityAdapter<Inbox>();
 
 export interface InboxState {
   isLoading: boolean;
+  // Inbox id to the id of its Agent Bot, or null for an inbox without one.
+  // Absent in a cache persisted before the field was added.
+  agentBotIds?: Record<number, number | null>;
 }
 
 const initialState = inboxAdapter.getInitialState<InboxState>({
@@ -28,6 +31,9 @@ const inboxSlice = createSlice({
       })
       .addCase(inboxActions.fetchInboxes.rejected, (state, { error }) => {
         state.isLoading = false;
+      })
+      .addCase(inboxActions.fetchAgentBot.fulfilled, (state, { payload }) => {
+        state.agentBotIds = { ...state.agentBotIds, [payload.inboxId]: payload.agentBotId };
       });
   },
 });

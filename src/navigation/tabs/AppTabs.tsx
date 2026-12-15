@@ -16,6 +16,7 @@ import ContactDetailsScreen from '@/screens/contact-details/ContactDetailsScreen
 import DashboardScreen from '@/screens/dashboard/DashboardScreen';
 import EmailMessageScreen from '@/screens/email-message/EmailMessageScreen';
 import SearchScreen from '@/screens/search/SearchScreen';
+import EditZenLeadScreen from '@/screens/contact-details/EditZenLeadScreen';
 import ResolveAttributesScreen from '@/screens/resolve-attributes/ResolveAttributesScreen';
 import type { ResolveAttributesParams } from '@/screens/resolve-attributes/useRequiredAttributes';
 
@@ -59,6 +60,7 @@ export type TabBarExcludedScreenParamList = {
   ConversationDetails: undefined;
   ConversationAction: undefined;
   ResolveAttributes: ResolveAttributesParams;
+  EditZenLead: { contactId: number };
 };
 const Stack = createNativeStackNavigator<TabBarExcludedScreenParamList>();
 
@@ -116,6 +118,11 @@ export const AppTabs = () => {
             options={{ presentation: 'modal' }}
             name="ResolveAttributes"
             component={ResolveAttributesScreen}
+          />
+          <Stack.Screen
+            options={{ presentation: 'modal' }}
+            name="EditZenLead"
+            component={EditZenLeadScreen}
           />
           <Stack.Screen
             options={{ headerShown: false, animation: 'slide_from_right' }}

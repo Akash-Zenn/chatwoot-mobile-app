@@ -8,3 +8,6 @@ export const { selectAll: selectAllInboxes } =
 
 export const selectInboxById = (state: RootState, inboxId: number) =>
   selectAllInboxes(state).find(inbox => inbox.id === inboxId);
+
+export const selectInboxHasAgentBot = (state: RootState, inboxId?: number) =>
+  Boolean(inboxId && selectInboxesState(state).agentBotIds?.[inboxId]);

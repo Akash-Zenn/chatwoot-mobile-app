@@ -13,6 +13,7 @@ import {
   UpdateLabels,
   UpdateTeam,
   UpdatePriority,
+  UpdateAiMode,
 } from '@/screens/conversations/components/conversation-actions';
 
 const ActionBottomSheet = () => {
@@ -30,6 +31,7 @@ const ActionBottomSheet = () => {
       case 'Label':
         return 368;
       case 'Priority':
+      case 'AiMode':
         return 300;
       case 'TeamAssign':
         return 400;
@@ -58,6 +60,7 @@ const ActionBottomSheet = () => {
       {currentActionState === 'Status' ? <UpdateStatus /> : null}
       {currentActionState === 'Label' ? <UpdateLabels /> : null}
       {currentActionState === 'Priority' ? <UpdatePriority /> : null}
+      {currentActionState === 'AiMode' ? <UpdateAiMode /> : null}
     </Sheet>
   );
 };
