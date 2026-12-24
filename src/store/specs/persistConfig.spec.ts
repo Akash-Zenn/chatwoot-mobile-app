@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Sentry from '@sentry/react-native';
+import { PRODUCTION_SERVER } from '@/constants/servers';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -112,7 +113,7 @@ describe('store persistence', () => {
     const { store } = await loadStore();
 
     expect(store.getState().auth.accessToken).toBeNull();
-    expect(store.getState().settings.installationUrl).toBe('https://app.chatwoot.com/');
+    expect(store.getState().settings.installationUrl).toBe(`https://${PRODUCTION_SERVER.host}/`);
   });
 
   it('clears the saved session on logout and keeps the server', async () => {

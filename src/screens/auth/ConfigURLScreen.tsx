@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { Animated, StatusBar, TextInput, View } from 'react-native';
-import * as Application from 'expo-application';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button, Icon } from '@/components-next';
 import { URL_WITHOUT_HTTP_REGEX } from '@/constants';
@@ -11,13 +10,12 @@ import i18n from '@/i18n';
 import { useAppSelector, useAppDispatch } from '@/hooks';
 import { selectBaseUrl } from '@/store/settings/settingsSelectors';
 import { resetSettings } from '@/store/settings/settingsSlice';
-import { settingsActions } from '@/store/settings/settingsActions';
+import { serverActions } from '@/store/settings/serverActions';
+import { PRODUCTION_SERVER } from '@/constants/servers';
 
 type FormData = {
   url: string;
 };
-
-const appName = Application.applicationName;
 
 const ConfigURLScreen = () => {
   const baseUrl = useAppSelector(selectBaseUrl);
@@ -30,7 +28,7 @@ const ConfigURLScreen = () => {
     formState: { errors },
   } = useForm({
     defaultValues: {
-      url: baseUrl ? baseUrl : appName === 'Chatwoot' ? 'app.chatwoot.com' : '',
+      url: baseUrl || PRODUCTION_SERVER.host,
     },
   });
 
@@ -41,7 +39,8 @@ const ConfigURLScreen = () => {
   const onSubmit = async (data: FormData) => {
     const { url } = data;
     if (url) {
-      dispatch(settingsActions.setInstallationUrl(url));
+      // Signs out and clears cached data when the server changes.
+      dispatch(serverActions.switchServer(url));
     }
   };
 

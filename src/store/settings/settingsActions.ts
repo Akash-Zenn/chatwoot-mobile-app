@@ -31,6 +31,7 @@ import {
 } from './settingsUtils';
 import { showToast } from '@/utils/toastUtils';
 import { isUnactionablePushError } from '@/utils/sentryUtils';
+import { isServerAllowed } from '@/constants/servers';
 
 const createSettingsThunk = <TResponse, TPayload>(
   type: string,
@@ -54,6 +55,11 @@ export const settingsActions = {
         const installationUrl = extractDomain({ url });
         const INSTALLATION_URL = buildInstallationUrl(installationUrl);
         const WEB_SOCKET_URL = buildWebSocketUrl(installationUrl);
+
+        // Release builds only talk to the production server.
+        if (!isServerAllowed(installationUrl)) {
+          throw new Error(I18n.t('CONFIGURE_URL.ERROR'));
+        }
 
         if (!checkValidUrl({ url: INSTALLATION_URL })) {
           throw new Error(I18n.t('CONFIGURE_URL.ERROR'));

@@ -1,6 +1,7 @@
 import { useTailwind } from '@/theme/useTailwind';
 import { useCallback, useEffect, useState, useRef } from 'react';
 import {
+  Alert,
   StatusBar,
   Text,
   Platform,
@@ -80,6 +81,7 @@ import {
   selectLocale,
   selectIsChatwootCloud,
   selectPushToken,
+  selectBaseUrl,
 } from '@/store/settings/settingsSelectors';
 import { settingsActions } from '@/store/settings/settingsActions';
 import { setLocale } from '@/store/settings/settingsSlice';
@@ -97,6 +99,8 @@ import { PageHeader } from '@/navigation/split/PageHeader';
 import { SwipeBackPage } from '@/navigation/split/SwipeBackPage';
 import { getVoipToken } from '@/services/voice/chatwootCalls';
 import { callActions } from '@/store/call/callActions';
+import { serverActions } from '@/store/settings/serverActions';
+import { CAN_USE_DEV_SERVERS, SERVER_PRESETS, presetForHost } from '@/constants/servers';
 
 const appName = Application.applicationName;
 const appVersion = Application.nativeApplicationVersion;
@@ -156,6 +160,7 @@ const SettingsScreen = () => {
   }, [dispatch, activeAccountId]);
 
   const pushToken = useAppSelector(selectPushToken);
+  const baseUrl = useAppSelector(selectBaseUrl);
 
   const userPermissions = getUserPermissions(user, activeAccountId);
 
@@ -370,6 +375,35 @@ const SettingsScreen = () => {
     },
   ];
 
+  // Debug builds only: release builds always use the production server.
+  const openServerPicker = () => {
+    const others = SERVER_PRESETS.filter(server => server.host !== baseUrl?.toLowerCase());
+    Alert.alert(
+      'Switch server',
+      `You're connected to ${baseUrl}. Switching signs you out and clears cached data. For a custom URL, sign out and use the picker on the login screen.`,
+      [
+        ...others.map(server => ({
+          text: `${server.label} (${server.host})`,
+          onPress: () => {
+            dispatch(serverActions.switchServer(server.url));
+          },
+        })),
+        { text: 'Cancel', style: 'cancel' as const },
+      ],
+    );
+  };
+
+  const serverList: GenericListType[] = [
+    {
+      hasChevron: true,
+      title: 'Server',
+      icon: <SwitchIcon />,
+      subtitle: presetForHost(baseUrl)?.label ?? baseUrl,
+      subtitleType: 'light',
+      onPressListItem: openServerPicker,
+    },
+  ];
+
   const listContent = (
     <SafeAreaView
       edges={
@@ -424,6 +458,11 @@ const SettingsScreen = () => {
         <Animated.View style={tailwind.style('pt-6')}>
           <SettingsList sectionTitle={i18n.t('SETTINGS.SUPPORT')} list={supportList} />
         </Animated.View>
+        {CAN_USE_DEV_SERVERS && (
+          <Animated.View style={tailwind.style('pt-6')}>
+            <SettingsList sectionTitle="Developer" list={serverList} />
+          </Animated.View>
+        )}
         <Animated.View style={tailwind.style('pt-6 mx-4')}>
           <Button
             variant="secondary"

@@ -25,6 +25,7 @@ import { setLocale } from '@/store/settings/settingsSlice';
 import { useRefsContext } from '@/context/RefsContext';
 import { SsoUtils } from '@/utils/ssoUtils';
 import { showMfaSetupRequiredAlert } from './utils/mfaSetupRequiredAlert';
+import { ServerPicker } from './components/ServerPicker';
 
 type FormData = {
   email: string;
@@ -99,10 +100,6 @@ const LoginScreen = () => {
     navigation.navigate('ResetPassword' as never);
   };
 
-  const openConfigInstallationURL = () => {
-    navigation.navigate('ConfigureURL' as never);
-  };
-
   const onChangeLanguage = (locale: string) => {
     dispatch(setLocale(locale));
   };
@@ -155,6 +152,8 @@ const LoginScreen = () => {
               {i18n.t('LOGIN.DESCRIPTION', { baseUrl })}
             </Animated.Text>
           </View>
+
+          <ServerPicker />
 
           {showSsoLogin && (
             <View>
@@ -272,15 +271,9 @@ const LoginScreen = () => {
             handlePress={handleSubmit(onSubmit)}
           />
 
+          {/* The server picker above replaces "Change URL". */}
           <Pressable
             style={tailwind.style('flex-row justify-center items-center mt-6')}
-            onPress={openConfigInstallationURL}>
-            <Animated.Text style={tailwind.style('text-sm text-gray-900')}>
-              {i18n.t('LOGIN.CHANGE_URL')}
-            </Animated.Text>
-          </Pressable>
-          <Pressable
-            style={tailwind.style('flex-row justify-center items-center mt-4')}
             onPress={() => languagesModalSheetRef.current?.present()}>
             <Animated.Text style={tailwind.style('text-sm text-gray-900')}>
               {i18n.t('LOGIN.CHANGE_LANGUAGE')}

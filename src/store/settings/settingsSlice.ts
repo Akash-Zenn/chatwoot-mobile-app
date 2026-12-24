@@ -3,6 +3,8 @@ import { settingsActions } from './settingsActions';
 import * as RootNavigation from '@/utils/navigationUtils';
 import { NotificationSettings } from './settingsTypes';
 import { Theme } from '@/types/common/Theme';
+import { PRODUCTION_SERVER } from '@/constants/servers';
+import { buildInstallationUrl, buildWebSocketUrl } from './settingsUtils';
 
 interface SettingsState {
   baseUrl: string;
@@ -20,8 +22,9 @@ interface SettingsState {
   pushToken: string;
 }
 const initialState: SettingsState = {
-  baseUrl: 'app.chatwoot.com',
-  installationUrl: 'https://app.chatwoot.com/',
+  // New installs (and every release build) start on the production server.
+  baseUrl: PRODUCTION_SERVER.host,
+  installationUrl: buildInstallationUrl(PRODUCTION_SERVER.host),
   uiFlags: {
     isSettingUrl: false,
     isUpdating: false,
@@ -37,7 +40,7 @@ const initialState: SettingsState = {
     selected_push_flags: [],
     user_id: 0,
   },
-  webSocketUrl: 'wss://app.chatwoot.com/cable',
+  webSocketUrl: buildWebSocketUrl(PRODUCTION_SERVER.host),
   theme: 'system',
   version: '',
   pushToken: '',
@@ -70,10 +73,10 @@ export const settingsSlice = createSlice({
         state.webSocketUrl = action.payload.webSocketUrl;
         RootNavigation.navigate('Login');
       })
+      // A server that fails the check leaves the current one in place, so a typo
+      // never strands the app without a server.
       .addCase(settingsActions.setInstallationUrl.rejected, state => {
         state.uiFlags.isSettingUrl = false;
-        state.installationUrl = '';
-        state.baseUrl = '';
       })
       .addCase(settingsActions.getNotificationSettings.fulfilled, (state, action) => {
         state.notificationSettings = action.payload;
