@@ -15,6 +15,7 @@ import ConversationActionsScreen from '@/screens/chat-screen/ConversationActions
 import ContactDetailsScreen from '@/screens/contact-details/ContactDetailsScreen';
 import DashboardScreen from '@/screens/dashboard/DashboardScreen';
 import EmailMessageScreen from '@/screens/email-message/EmailMessageScreen';
+import MailDraftScreen from '@/screens/mail/MailDraftScreen';
 import SearchScreen from '@/screens/search/SearchScreen';
 import EditZenLeadScreen from '@/screens/contact-details/EditZenLeadScreen';
 import ResolveAttributesScreen from '@/screens/resolve-attributes/ResolveAttributesScreen';
@@ -29,6 +30,7 @@ import { Tabs } from './Tabs';
 export type TabParamList = {
   Conversations: undefined;
   Inbox: undefined;
+  Mail: undefined;
   Settings: undefined;
   Login: undefined;
   ConfigInstallationURL: undefined;
@@ -54,6 +56,7 @@ export type TabBarExcludedScreenParamList = {
   ConversationActions: undefined;
   Dashboard: { url: string };
   EmailMessage: { conversationId: number; messageId: number };
+  MailDraft: { draftId: number };
   Login: undefined;
   SearchScreen: undefined;
   ImageScreen: undefined;
@@ -93,6 +96,11 @@ export const AppTabs = () => {
             options={sidePageOptions}
             name="EmailMessage"
             component={EmailMessageScreen}
+          />
+          <Stack.Screen
+            options={{ animation: 'slide_from_right' }}
+            name="MailDraft"
+            component={MailDraftScreen}
           />
           <Stack.Screen
             options={{ animation: 'slide_from_right' }}

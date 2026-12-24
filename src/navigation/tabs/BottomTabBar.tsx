@@ -19,6 +19,8 @@ import {
   ConversationIconOutline,
   InboxIconFilled,
   InboxIconOutline,
+  MailIconFilled,
+  MailIconOutline,
   SettingsIconFilled,
   SettingsIconOutline,
 } from '@/svg-icons';
@@ -58,6 +60,8 @@ const TabBarIcons = ({ focused, route, compact }: TabBarIconsProps) => {
       ) : (
         <InboxIconOutline compact={compact} />
       );
+    case 'Mail':
+      return focused ? <MailIconFilled compact={compact} /> : <MailIconOutline compact={compact} />;
     case 'Settings':
       return focused ? (
         <SettingsIconFilled compact={compact} />

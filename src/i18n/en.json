@@ -810,5 +810,81 @@
     "SAVE_SUCCESS": "ZenLead details updated",
     "SAVE_ERROR": "Couldn't update the ZenLead details. Please try again.",
     "EDITED_BY": "Edited by %{name} · %{time}"
+  },
+  "MAIL_DRAFTS": {
+    "TITLE": "Mail",
+    "TABS": {
+      "MINE": "Mine",
+      "PENDING": "Pending",
+      "ALL": "All"
+    },
+    "EMPTY": {
+      "MINE": "No emails in conversations assigned to you.",
+      "PENDING": "No emails are waiting for approval.",
+      "ALL": "No emails yet."
+    },
+    "LOAD_ERROR": "Couldn't load the emails. Pull down to try again.",
+    "NOT_FOUND": "This email couldn't be loaded.",
+    "STATUS": {
+      "pending": "Pending",
+      "sending": "Sending",
+      "sent": "Sent",
+      "discarded": "Discarded",
+      "failed": "Failed"
+    },
+    "KIND": {
+      "chat": "Follow-up",
+      "estimate": "Estimate"
+    },
+    "FIELDS": {
+      "TO": "To",
+      "CC": "CC",
+      "BCC": "BCC",
+      "COPY_PLACEHOLDER": "Add an email address",
+      "ADD_COPY": "Add",
+      "REMOVE_COPY": "Remove %{address}",
+      "UNADDED_ADDRESS": "Tap Add to add %{address} to %{field}, or clear it.",
+      "INVALID_ADDRESS": "%{address} isn't a valid email address.",
+      "COPIES_LIMIT": "%{field} can have up to %{count} addresses.",
+      "CUSTOMER": "Customer",
+      "INBOX": "Inbox",
+      "ASSIGNEE": "Assigned to",
+      "UNASSIGNED": "Unassigned",
+      "CREATED": "Requested",
+      "CODE": "Code",
+      "DECIDED": "%{status} by %{name}",
+      "DECIDED_UNKNOWN": "someone",
+      "SUBJECT": "Subject",
+      "MESSAGE": "Message",
+      "MESSAGE_HINT": "Plain text. The email adds the greeting and sign-off.",
+      "ESTIMATE": "Estimate",
+      "ESTIMATE_HINT": "The email is built from the estimate and has the PDF attached. You can change the subject and recipients and attach more files.",
+      "LAST_ERROR": "Last attempt failed: %{error}"
+    },
+    "FILES": {
+      "LABEL": "Attachments",
+      "ADD": "Attach a file",
+      "REMOVE": "Remove %{fileName}",
+      "UPLOADING": "Uploading…",
+      "NONE": "No attachments.",
+      "ESTIMATE_PDF": "Estimate PDF",
+      "HINT": "Up to %{count} files and %{size} MB in total, the estimate PDF included.",
+      "UPLOAD_ERROR": "Could not upload %{fileName}. Please try again.",
+      "LIMIT": "An email can have up to %{count} attached files.",
+      "TOO_LARGE": "%{fileName} doesn't fit: an email's files can add up to %{size} MB."
+    },
+    "ACTIONS": {
+      "OPEN_CONVERSATION": "Open conversation",
+      "SAVE": "Save changes",
+      "SEND": "Send email",
+      "DISCARD": "Discard",
+      "CANCEL": "Cancel"
+    },
+    "CONFIRM_DISCARD_TITLE": "Discard this email?",
+    "CONFIRM_DISCARD": "The customer won't get it.",
+    "SAVED": "Changes saved.",
+    "SENT": "Email sent to %{email}.",
+    "DISCARDED": "Email discarded.",
+    "ACTION_ERROR": "Something went wrong. Please try again."
   }
 }
