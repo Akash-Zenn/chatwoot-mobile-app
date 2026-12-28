@@ -11,7 +11,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     scheme: 'chatwootapp',
     ios: {
       supportsTablet: true,
-      bundleIdentifier: 'com.chatwoot.app',
+      bundleIdentifier: 'io.zenspace.chatapp',
       infoPlist: {
         NSCameraUsageDescription:
           'This app requires access to the camera to upload images and videos.',
@@ -31,7 +31,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     },
     android: {
       adaptiveIcon: { foregroundImage: './assets/adaptive-icon.png', backgroundColor: '#0a3173' },
-      package: 'com.chatwoot.app',
+      package: 'io.zenspace.chatapp',
       permissions: [
         'android.permission.CAMERA',
         'android.permission.RECORD_AUDIO',
